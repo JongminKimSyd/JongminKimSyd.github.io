@@ -24,8 +24,16 @@ function Write-Log {
 function Invoke-Git {
     param([string[]]$GitArguments)
 
-    $output = & git -C $RepoRoot @GitArguments 2>&1
-    $exitCode = $LASTEXITCODE
+    $previousErrorActionPreference = $ErrorActionPreference
+    try {
+        $ErrorActionPreference = 'Continue'
+        $output = & git -C $RepoRoot @GitArguments 2>&1
+        $exitCode = $LASTEXITCODE
+    }
+    finally {
+        $ErrorActionPreference = $previousErrorActionPreference
+    }
+
     if ($exitCode -ne 0) {
         throw "git $($GitArguments -join ' ') failed ($exitCode): $($output -join ' ')"
     }
