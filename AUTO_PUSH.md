@@ -16,4 +16,4 @@ The watcher only runs on this Windows account and checkout. It does not run whil
 .\auto-push.ps1 -Action Uninstall
 ```
 
-Logs are written to `%LOCALAPPDATA%\GitAutoPush\JongminKimSyd.github.io.log`.
+Logs are written to `%LOCALAPPDATA%\GitAutoPush\<checkout-folder>.log`.
